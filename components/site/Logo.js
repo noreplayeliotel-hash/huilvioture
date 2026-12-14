@@ -4,7 +4,7 @@ export default function Logo({ name = "LubriPlus", light = false, tagline = true
   const lines = Array.isArray(tagline) ? tagline : ["Lubrifiants", "& fluides auto"];
   return (
     <span dir="ltr" className="flex items-center gap-3">
-      <span className={`font-display text-[34px] font-bold uppercase leading-none tracking-tight ${light ? "text-white" : "text-ink-900"}`}>
+      <span className={`font-display whitespace-nowrap text-[28px] sm:text-[34px] font-bold uppercase leading-none tracking-tight ${light ? "text-white" : "text-ink-900"}`}>
         {a}<span className="text-brand-500">{b}</span>
       </span>
       {tagline && (
