@@ -37,21 +37,21 @@ export default async function Home() {
   return (
     <>
       {/* BANDEAU */}
-      <section className="relative h-[460px] overflow-hidden bg-ink-900 md:h-[540px]">
+      <section className="relative overflow-hidden bg-ink-900 md:h-[540px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={IMG.hero} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-ink-950/90 via-ink-950/60 to-transparent" />
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4">
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4 py-12 md:py-0">
           <p className="kicker">{t.l("Lubrifiants & fluides techniques", "زيوت ومواد تشحيم وسوائل تقنية")}</p>
-          <h1 className="mt-3 max-w-2xl font-display text-5xl font-bold uppercase leading-[0.95] text-white md:text-7xl">
+          <h1 className="mt-3 max-w-2xl font-display text-[40px] font-bold uppercase leading-[0.95] text-white sm:text-5xl md:text-7xl">
             {ar ? <>نحمي كلّ محرّك،<br /> على كلّ طريق.</> : <>Protéger chaque moteur,<br /> sur chaque route.</>}
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-white/80">
+          <p className="mt-5 max-w-xl text-base text-white/80 sm:text-lg">
             {t.l("Huiles moteur, transmission, hydrauliques, graisses et liquides pour véhicules légers, poids lourds, engins agricoles et industrie. Livraison partout en Tunisie.", "زيوت المحرّكات وناقل الحركة والزيوت الهيدروليكية والشحوم والسوائل للسيارات الخفيفة والوزن الثقيل والمعدّات الفلاحية والصناعة. توصيل إلى كامل أنحاء تونس.")}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/produits" className="btn-primary px-6 py-3 text-sm uppercase tracking-wide">{t.l("Découvrir nos produits", "اكتشف منتجاتنا")} <ArrowRight size={16} className="rtl:rotate-180" /></Link>
-            <Link href="/preconisation" className="btn border border-white/60 px-6 py-3 text-sm uppercase tracking-wide text-white hover:bg-white hover:text-ink-900">{t.l("Choisir mon lubrifiant", "اختر زيتي")}</Link>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/produits" className="btn-primary justify-center px-6 py-3 text-sm uppercase tracking-wide">{t.l("Découvrir nos produits", "اكتشف منتجاتنا")} <ArrowRight size={16} className="rtl:rotate-180" /></Link>
+            <Link href="/preconisation" className="btn justify-center border border-white/60 px-6 py-3 text-sm uppercase tracking-wide text-white hover:bg-white hover:text-ink-900">{t.l("Choisir mon lubrifiant", "اختر زيتي")}</Link>
           </div>
         </div>
       </section>
@@ -140,7 +140,7 @@ export default async function Home() {
             <p className="mt-5 leading-relaxed text-ink-700">
               {t.l("Tarifs professionnels, commercial dédié qui vous rend visite, livraisons planifiées et facilités de paiement. Ouvrez votre compte professionnel en quelques minutes.", "أسعار خاصة بالمهنيين، مستشار تجاري يزورك، توصيلات مبرمجة وتسهيلات في الدفع. افتح حسابك المهني في دقائق.")}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="/professionnels" className="btn-primary px-6 py-3 uppercase tracking-wide">{t.l("Devenir partenaire", "كن شريكاً")}</Link>
               <a href={`tel:${s.phone}`} className="btn-ghost px-6 py-3"><Phone size={16} /> <span dir="ltr">{s.phone}</span></a>
             </div>

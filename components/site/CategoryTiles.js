@@ -33,13 +33,13 @@ export default function CategoryTiles({ categories, withCatalog = true, t = make
       {withCatalog && (
         <Link href="/preconisation" className="group relative flex aspect-[4/3] flex-col items-center justify-center bg-ink-900 p-4 text-center text-white transition hover:bg-ink-800 lg:aspect-square">
           <Search size={40} strokeWidth={1.4} className="text-brand-500" />
-          <p className="mt-3 font-display text-lg font-bold uppercase tracking-wide md:text-xl">{t.l("Choisir son lubrifiant", "اختر زيتك")}</p>
+          <p className="mt-3 font-display text-lg font-bold uppercase leading-tight tracking-wide md:text-xl">{t.l("Choisir son lubrifiant", "اختر زيتك")}</p>
         </Link>
       )}
       {withCatalog && (
         <Link href="/produits" className={`group relative flex ${oddMobile ? "col-span-2 aspect-[8/3] md:col-span-1 md:aspect-[4/3]" : "aspect-[4/3]"} flex-col items-center justify-center bg-brand-500 p-4 text-center text-white transition hover:bg-brand-600 lg:aspect-square`}>
           <BookOpen size={40} strokeWidth={1.4} />
-          <p className="mt-3 font-display text-lg font-bold uppercase tracking-wide md:text-xl">{t.l("Tout le catalogue", "كلّ المنتجات")}</p>
+          <p className="mt-3 font-display text-lg font-bold uppercase leading-tight tracking-wide md:text-xl">{t.l("Tout le catalogue", "كلّ المنتجات")}</p>
         </Link>
       )}
     </section>
