@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fdf3ee;
+  --color-brand-100: #fbe2d5;
+  --color-brand-200: #f6c1a6;
+  --color-brand-300: #f0976d;
+  --color-brand-400: #ea7443;
+  --color-brand-500: #e4581c;
+  --color-brand-600: #c94813;
+  --color-brand-700: #a53912;
+  --color-brand-800: #852f15;
+  --color-brand-900: #6c2914;
+  --color-ink-50: #f4f4f3;
+  --color-ink-100: #e8e8e6;
+  --color-ink-200: #d1d1ce;
+  --color-ink-700: #3a3a37;
+  --color-ink-800: #2a2a28;
+  --color-ink-900: #1f1f1d;
+  --color-ink-950: #151514;
+  --font-display: var(--font-head), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-ink-50 text-slate-800 antialiased; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer; }
+@utility btn-primary { @apply btn bg-brand-500 text-white hover:bg-brand-600 shadow-sm; }
+@utility btn-dark { @apply btn bg-ink-900 text-white hover:bg-ink-800; }
+@utility btn-ghost { @apply btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-50; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility btn-success { @apply btn bg-green-600 text-white hover:bg-green-700; }
+@utility btn-sm { @apply px-2.5 py-1.5 text-xs; }
+@utility input { @apply w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20; }
+@utility label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+@utility card { @apply rounded-sm border border-ink-100 bg-white shadow-[0_1px_2px_rgba(21,21,20,0.04)]; }
+@utility badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap; }
+
+@layer components {
+  .table { @apply w-full text-sm; }
+  .table th { @apply border-b border-ink-100 bg-ink-50 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500 whitespace-nowrap; }
+  .table td { @apply border-t border-slate-100 px-3 py-2.5 align-middle; }
+  .table tbody tr:hover { @apply bg-brand-50/40; }
+  .table td.text-right, .table th.text-right { @apply whitespace-nowrap; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none; border-color: #ddd; }
+  main { padding: 0 !important; margin: 0 !important; }
+}
+
+@utility h-section { @apply font-display text-3xl font-bold uppercase tracking-wide text-ink-900 md:text-4xl; }
+@utility kicker { @apply text-xs font-bold uppercase tracking-[0.2em] text-brand-500; }
+
+/* Arabe (espace client) : police Cairo, pas d'espacement entre les lettres (il casse les liaisons) */
+.font-ar, .font-ar .font-display { font-family: var(--font-ar), "Segoe UI", Tahoma, sans-serif; }
+.font-ar * { letter-spacing: 0 !important; }
+.font-ar .uppercase { text-transform: none; }
+.font-ar [dir="ltr"] .uppercase { text-transform: uppercase; }
+.font-ar [dir="ltr"] .font-display { font-family: var(--font-head), "Arial Narrow", sans-serif; }

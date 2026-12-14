@@ -1,0 +1,32 @@
+{
+  "name": "lubriplus",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node --env-file=.env.local scripts/seed.mjs",
+    "seed:extra": "node --env-file=.env.local scripts/seed-extra.mjs",
+    "seed:ar": "node --env-file=.env.local scripts/seed-ar.mjs",
+    "seed:stock": "node --env-file=.env.local scripts/seed-stock.mjs",
+    "media:upload": "node --env-file=.env.local scripts/media-upload.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.90.0",
+    "mongoose": "^9.13.4",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5"
+  },
+  "type": "module"
+}

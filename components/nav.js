@@ -1,0 +1,112 @@
+import {
+  LayoutDashboard, CalendarDays, ShoppingCart, PlusCircle, Package, Tags, Warehouse, Users, UserCog, Wallet,
+  Receipt, MessageSquare, Settings, Truck, History, MapPin, Contact, BarChart3, UserCircle,
+  PackageCheck, ClipboardCheck, Factory, ArrowLeftRight, PackageOpen,
+  FileText, HandCoins, TicketPercent, ScrollText, Trophy, Route, Gauge,
+} from "lucide-react";
+
+export const NAV = {
+  admin: {
+    title: "Administration",
+    items: [
+      { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard },
+      { section: "Ventes" },
+      { href: "/admin/ventes", label: "Ventes journalières", icon: CalendarDays },
+      { href: "/admin/rapports", label: "Rapports & analyses", icon: BarChart3 },
+      { href: "/admin/classement", label: "Classement commerciaux", icon: Trophy },
+      { href: "/admin/commandes", label: "Commandes", icon: ShoppingCart, badge: "pendingOrders" },
+      { href: "/admin/commandes/nouvelle", label: "Nouvelle commande", icon: PlusCircle },
+      { href: "/admin/devis", label: "Devis", icon: FileText, badge: "openQuotes" },
+      { href: "/admin/creances", label: "Créances & relances", icon: HandCoins, badge: "overdue", tone: "red" },
+      { href: "/admin/livraisons", label: "Planning livraisons", icon: Truck, badge: "unassigned" },
+      { href: "/admin/paiements", label: "Encaissements", icon: Wallet },
+      { section: "Catalogue" },
+      { href: "/admin/produits", label: "Produits", icon: Package },
+      { href: "/admin/categories", label: "Catégories", icon: Tags },
+      { href: "/admin/promos", label: "Codes promo", icon: TicketPercent },
+      { section: "Stock & achats" },
+      { href: "/admin/stock", label: "État du stock", icon: Warehouse, badge: "lowStock", tone: "red" },
+      { href: "/admin/preparation", label: "Préparation commandes", icon: PackageOpen, badge: "toPrepare" },
+      { href: "/admin/receptions", label: "Réceptions fournisseurs", icon: PackageCheck, badge: "draftPurchases" },
+      { href: "/admin/inventaires", label: "Inventaires", icon: ClipboardCheck, badge: "openInventories" },
+      { href: "/admin/mouvements", label: "Mouvements & traçabilité", icon: ArrowLeftRight },
+      { href: "/admin/fournisseurs", label: "Fournisseurs", icon: Factory },
+      { section: "Relations" },
+      { href: "/admin/clients", label: "Clients", icon: Contact },
+      { href: "/admin/visites", label: "Visites commerciales", icon: MapPin },
+      { href: "/admin/messages", label: "Messages", icon: MessageSquare, badge: "messages" },
+      { section: "Gestion" },
+      { href: "/admin/depenses", label: "Dépenses", icon: Receipt },
+      { href: "/admin/utilisateurs", label: "Équipe", icon: UserCog },
+      { href: "/admin/journal", label: "Journal d'activité", icon: ScrollText },
+      { href: "/admin/parametres", label: "Paramètres", icon: Settings },
+    ],
+  },
+  commercial: {
+    title: "Espace commercial",
+    items: [
+      { href: "/commercial", label: "Tableau de bord", icon: LayoutDashboard },
+      { href: "/commercial/commandes/nouvelle", label: "Nouvelle commande", icon: PlusCircle },
+      { href: "/commercial/commandes", label: "Mes commandes", icon: ShoppingCart, badge: "pendingOrders" },
+      { href: "/commercial/devis", label: "Mes devis", icon: FileText, badge: "openQuotes" },
+      { href: "/commercial/ventes", label: "Mes ventes du jour", icon: CalendarDays },
+      { section: "Portefeuille" },
+      { href: "/commercial/clients", label: "Mes clients", icon: Users },
+      { href: "/commercial/creances", label: "Créances & relances", icon: HandCoins, badge: "overdue", tone: "red" },
+      { href: "/commercial/visites", label: "Mes visites", icon: MapPin },
+      { href: "/commercial/classement", label: "Objectifs & classement", icon: Trophy },
+      { href: "/commercial/catalogue", label: "Catalogue & prix", icon: Package },
+      { href: "/commercial/profil", label: "Mon profil", icon: UserCircle },
+    ],
+  },
+  livreur: {
+    title: "Espace livreur",
+    items: [
+      { href: "/livreur", label: "Mes livraisons", icon: Truck, badge: "deliveries" },
+      { href: "/livreur/tournee", label: "Ma tournée", icon: Route },
+      { href: "/livreur/caisse", label: "Ma caisse du jour", icon: Wallet },
+      { href: "/livreur/historique", label: "Historique", icon: History },
+      { href: "/livreur/performances", label: "Mes performances", icon: Gauge },
+      { href: "/livreur/profil", label: "Mon profil", icon: UserCircle },
+    ],
+  },
+  magasinier: {
+    title: "Espace magasin",
+    items: [
+      { href: "/magasin", label: "Tableau de bord", icon: LayoutDashboard },
+      { section: "Au quotidien" },
+      { href: "/magasin/preparation", label: "Préparation commandes", icon: PackageOpen, badge: "toPrepare" },
+      { href: "/magasin/receptions", label: "Réceptions fournisseurs", icon: PackageCheck, badge: "draftPurchases" },
+      { href: "/magasin/stock", label: "État du stock", icon: Warehouse, badge: "lowStock", tone: "red" },
+      { section: "Contrôle" },
+      { href: "/magasin/inventaires", label: "Inventaires", icon: ClipboardCheck, badge: "openInventories" },
+      { href: "/magasin/mouvements", label: "Mouvements & traçabilité", icon: ArrowLeftRight },
+      { href: "/magasin/fournisseurs", label: "Fournisseurs", icon: Factory },
+      { href: "/magasin/profil", label: "Mon profil", icon: UserCircle },
+    ],
+  },
+};
+
+// Boutons d'action rapide de la barre du haut
+export const QUICK = {
+  admin: [{ href: "/admin/commandes/nouvelle", label: "Commande" }, { href: "/admin/devis/nouveau", label: "Devis" }],
+  commercial: [{ href: "/commercial/commandes/nouvelle", label: "Commande" }, { href: "/commercial/devis/nouveau", label: "Devis" }],
+  magasinier: [{ href: "/magasin/receptions?new=1", label: "Réception" }],
+  livreur: [],
+};
+
+// Texte des notifications (cloche), à partir des compteurs de /api/alerts
+export const ALERT_TEXT = {
+  pendingOrders: (n) => `${n} commande(s) en attente de confirmation`,
+  unassigned: (n) => `${n} commande(s) sans livreur`,
+  messages: (n) => `${n} message(s) non lu(s)`,
+  lowStock: (n) => `${n} produit(s) sous le seuil d'alerte`,
+  toPrepare: (n) => `${n} commande(s) à préparer`,
+  draftPurchases: (n) => `${n} réception(s) fournisseur en brouillon`,
+  openInventories: (n) => `${n} inventaire(s) en cours`,
+  deliveries: (n) => `${n} livraison(s) à effectuer`,
+  openQuotes: (n) => `${n} devis en attente de réponse`,
+  overdue: (n) => `${n} client(s) avec impayés de plus de 30 jours`,
+  promisesToday: (n) => `${n} promesse(s) de paiement à vérifier aujourd'hui`,
+  expiringQuotes: (n) => `${n} devis expirent dans les 3 jours`,
+};
