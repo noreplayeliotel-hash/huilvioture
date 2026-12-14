@@ -108,7 +108,7 @@ export function StatCard({ label, value, sub, icon: Icon, tone = "brand", delta,
           {Icon && <Icon size={14} className="shrink-0 text-slate-400" />}
           <span className="truncate">{label}</span>
         </p>
-        <p className="mt-1.5 truncate font-display text-[26px] font-bold leading-none tracking-tight text-ink-900 tabular-nums">{value}</p>
+        <p className="mt-1.5 truncate font-display text-[20px] font-bold sm:text-[26px] leading-none tracking-tight text-ink-900 tabular-nums">{value}</p>
         <div className={`mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 ${hasDelta || sub ? "min-h-[22px]" : ""} ${trend || progress ? "" : "pb-4"}`}>
           {hasDelta && (
             <span className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 font-semibold tabular-nums ${chip}`}>
