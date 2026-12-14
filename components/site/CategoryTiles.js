@@ -10,6 +10,8 @@ const ICONS = {
 
 export default function CategoryTiles({ categories, withCatalog = true, t = makeT("fr") }) {
   const list = categories.slice(0, 10);
+  // sur mobile (2 colonnes), la dernière tuile prend toute la largeur si le nombre est impair : pas de case vide
+  const oddMobile = (list.length + (withCatalog ? 2 : 0)) % 2 === 1;
   return (
     <section className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6">
       {list.map((c) => {
@@ -35,7 +37,7 @@ export default function CategoryTiles({ categories, withCatalog = true, t = make
         </Link>
       )}
       {withCatalog && (
-        <Link href="/produits" className="group relative flex aspect-[4/3] flex-col items-center justify-center bg-brand-500 p-4 text-center text-white transition hover:bg-brand-600 lg:aspect-square">
+        <Link href="/produits" className={`group relative flex ${oddMobile ? "col-span-2 aspect-[8/3] md:col-span-1 md:aspect-[4/3]" : "aspect-[4/3]"} flex-col items-center justify-center bg-brand-500 p-4 text-center text-white transition hover:bg-brand-600 lg:aspect-square`}>
           <BookOpen size={40} strokeWidth={1.4} />
           <p className="mt-3 font-display text-lg font-bold uppercase tracking-wide md:text-xl">{t.l("Tout le catalogue", "كلّ المنتجات")}</p>
         </Link>
